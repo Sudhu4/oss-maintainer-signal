@@ -1,0 +1,175 @@
+﻿{
+  "repo": {
+    "owner": "sindresorhus",
+    "name": "got"
+  },
+  "collectedAt": "2026-12-19T09:21:11.899Z",
+  "notes": [
+    "Collaborator roles unavailable.",
+    "Workload uses active commit authors as a proxy for maintainers."
+  ],
+  "windowDays": 90,
+  "signals": [
+    {
+      "id": "bus-factor",
+      "label": "Bus factor",
+      "description": "How many contributors carry half of the commit volume.",
+      "severity": "critical",
+      "score": 100,
+      "value": 1,
+      "unit": "contributors",
+      "details": {
+        "activeContributors": 1,
+        "topContributorShare": 100
+      }
+    },
+    {
+      "id": "contributor-concentration",
+      "label": "Contributor concentration",
+      "description": "How concentrated commit authorship is (normalized HHI).",
+      "severity": "critical",
+      "score": 100,
+      "value": 1,
+      "unit": "0ΓÇô1",
+      "details": {
+        "activeContributors": 1
+      }
+    },
+    {
+      "id": "workload",
+      "label": "Maintainer workload",
+      "description": "Open issues and PRs per active maintainer.",
+      "severity": "low",
+      "score": 10,
+      "value": 1,
+      "unit": "items / author",
+      "details": {
+        "openItems": 1,
+        "activeMaintainers": 1,
+        "maintainersDetected": false
+      }
+    },
+    {
+      "id": "backlog",
+      "label": "Unanswered backlog",
+      "description": "Open issues without comments and open PRs without review activity.",
+      "severity": "low",
+      "score": 7.5,
+      "value": 1,
+      "unit": "items",
+      "details": {
+        "unansweredIssues": 1,
+        "unreviewedPrs": 0,
+        "stale": 0
+      }
+    },
+    {
+      "id": "stale-prs",
+      "label": "Stale pull requests",
+      "description": "Open PRs older than 30 days.",
+      "severity": "low",
+      "score": 5,
+      "value": 0,
+      "unit": "PRs",
+      "details": {
+        "openPrs": 0,
+        "medianOpenAgeDays": 0
+      }
+    },
+    {
+      "id": "resolution-latency",
+      "label": "Resolution latency",
+      "description": "Median open-to-close time across issues and PRs.",
+      "severity": "low",
+      "score": 7.7,
+      "value": 0.8,
+      "unit": "days",
+      "details": {
+        "closedItems": 7,
+        "maxDays": 41.8
+      }
+    },
+    {
+      "id": "off-hours-commits",
+      "label": "Off-hours commits",
+      "description": "Share of commits on weekends or 22:00ΓÇô06:00 UTC.",
+      "severity": "high",
+      "score": 69,
+      "value": 0.69,
+      "unit": "0ΓÇô1",
+      "details": {
+        "offHours": 37,
+        "total": 54,
+        "weekends": 31
+      }
+    },
+    {
+      "id": "contributor-turnover",
+      "label": "Contributor turnover",
+      "description": "Contributors active in the 1st half but not the 2nd half of the window.",
+      "severity": "low",
+      "score": 0,
+      "value": 0,
+      "unit": "0ΓÇô1",
+      "details": {
+        "firstHalf": 1,
+        "secondHalf": 1,
+        "departed": 0
+      }
+    }
+  ],
+  "composite": {
+    "score": 45.4,
+    "band": "watch",
+    "breakdown": [
+      {
+        "id": "bus-factor",
+        "weight": 20,
+        "score": 100,
+        "weighted": 20
+      },
+      {
+        "id": "contributor-concentration",
+        "weight": 15,
+        "score": 100,
+        "weighted": 15
+      },
+      {
+        "id": "workload",
+        "weight": 15,
+        "score": 10,
+        "weighted": 1.5
+      },
+      {
+        "id": "backlog",
+        "weight": 10,
+        "score": 7.5,
+        "weighted": 0.8
+      },
+      {
+        "id": "stale-prs",
+        "weight": 10,
+        "score": 5,
+        "weighted": 0.5
+      },
+      {
+        "id": "resolution-latency",
+        "weight": 10,
+        "score": 7.7,
+        "weighted": 0.8
+      },
+      {
+        "id": "off-hours-commits",
+        "weight": 10,
+        "score": 69,
+        "weighted": 6.9
+      },
+      {
+        "id": "contributor-turnover",
+        "weight": 10,
+        "score": 0,
+        "weighted": 0
+      }
+    ]
+  }
+}

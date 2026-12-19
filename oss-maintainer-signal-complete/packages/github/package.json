@@ -1,0 +1,18 @@
+{
+  "name": "@oss-signal/github",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Collects GitHub repository activity into a RepoSnapshot.",
+  "type": "module",
+  "exports": {
+    ".": {"types":"./src/index.ts","default":"./dist/index.js"}
+  },
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@oss-signal/core": "0.1.0"
+  }
+}

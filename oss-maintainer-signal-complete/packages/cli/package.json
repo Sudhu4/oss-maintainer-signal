@@ -1,0 +1,19 @@
+{
+  "name": "@oss-signal/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Command-line interface for OSS maintainer signal analysis.",
+  "type": "module",
+  "bin": {
+    "oss-signal": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.mjs cli",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@oss-signal/core": "0.1.0",
+    "@oss-signal/github": "0.1.0",
+    "commander": "12.1.0"
+  }
+}

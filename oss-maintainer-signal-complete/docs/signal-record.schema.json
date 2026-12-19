@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signal_id",
+    "value",
+    "confidence",
+    "method",
+    "evidence",
+    "repo_commit_sha",
+    "checked_at",
+    "status"
+  ],
+  "properties": {
+    "signal_id": {
+      "type": "string",
+      "enum": [
+        "readme",
+        "license",
+        "contributing",
+        "ci",
+        "commits",
+        "stars",
+        "forks",
+        "releases",
+        "branch-protection",
+        "dependency-manifest",
+        "issue-response",
+        "pr-response",
+        "readme-clarity",
+        "maintainer-friendliness",
+        "issue-quality",
+        "docs-tone",
+        "dependency-health"
+      ]
+    },
+    "value": {
+      "type": [
+        "null",
+        "boolean",
+        "number",
+        "string"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "method": {
+      "enum": [
+        "rule",
+        "ai",
+        "hybrid"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "line"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "field"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://api\\.github\\.com/repos/"
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "repo_commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "needs_review",
+        "unknown"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          },
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signal_id": {
+            "enum": [
+              "readme",
+              "license",
+              "contributing",
+              "ci",
+              "commits",
+              "stars",
+              "forks",
+              "releases",
+              "branch-protection",
+              "dependency-manifest",
+              "issue-response",
+              "pr-response",
+              "dependency-health"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "const": "rule"
+          }
+        }
+      }
+    }
+  ]
+}

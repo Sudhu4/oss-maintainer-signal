@@ -1,0 +1,16 @@
+{
+  "name": "@oss-signal/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure signal engine for OSS maintainer burnout/capacity detection.",
+  "type": "module",
+  "exports": {
+    ".": {"types":"./src/index.ts","default":"./dist/index.js"}
+  },
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}
